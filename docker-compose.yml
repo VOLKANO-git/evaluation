@@ -1,0 +1,14 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: evaluation-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: evaluation
+    ports:
+      - "3306:3306"
+    volumes:
+      - evaluation_data:/var/lib/mysql
+
+volumes:
+  evaluation_data:
